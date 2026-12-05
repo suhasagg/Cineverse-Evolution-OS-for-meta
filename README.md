@@ -1,0 +1,153 @@
+# CineVerse Evolution OS for Meta Muse
+
+**Creative intelligence • governed creative experiments • graph-grounded storytelling • independent Meta ecosystem reference**
+
+![Platform overview](docs/graphics/platform.svg)
+
+CineVerse Evolution OS extends the five entertainment domains of [CineVerse for Meta](https://github.com/suhasagg/Agentic-Entertainment-and-Creator-Intelligence-OS-for-Meta) using the evidence registry and human-controlled evaluation patterns of [RecursiveAI OS](https://github.com/suhasagg/RecursiveAI-OS) and [MuseEvolution OS](https://github.com/suhasagg/MuseEvolution-OS-Personal-Superintelligence-Evolution-Platform-for-Meta). These are architectural references, not imported dependencies. This standalone service is unaffiliated with Meta.
+
+> Scope: a production-oriented reference for creative planning and controlled, human-authored strategy experiments. It is not a deployed or certified production service, a media generation model, or an autonomous recursively self-improving AI. No source rewriting, model-weight updates, autonomous strategy generation or automatic promotion. Native Muse/Vibes/Reels access is not included.
+
+## Contents
+- [Experience architecture](#experience-architecture)
+- [Runtime and creative specialists](#runtime-and-creative-specialists)
+- [Graph memory](#graph-memory)
+- [Creative experiment laboratory](#creative-experiment-laboratory)
+- [Evaluation and governance](#evaluation-and-governance)
+- [Storage and reliability](#storage-and-reliability)
+- [Meta adaptation](#meta-adaptation)
+- [API and deployment](#api-and-deployment)
+- [Verification and limitations](#verification-and-limitations)
+
+## Experience architecture
+
+![Five experiences](docs/graphics/domains.svg)
+
+| Domain | Creative specialists | Output |
+|---|---|---|
+| Personalized cinema | Story, casting, personalization, world, camera | Original character-led cinematic plan |
+| Film studio | Writer, production design, camera, sound, editor | Shot and audio direction |
+| Social cinema | Ensemble, collaboration, branches, premiere, consent | Private collaborative story plan |
+| Reels universe | Hook, episode, continuity, vertical editor, caption | Portrait-oriented short-form plan |
+| Nostalgia | Curator, era design, story, archive rights, montage | Fictionalized memory-inspired plan |
+
+These are deterministic specialist roles in a fixed Python orchestrator, not separate autonomous LLM agents. All domains return structured text plans, not generated video. Reference clients can integrate the JSON contract into the earlier CineVerse experience UI.
+
+## Runtime and creative specialists
+
+![Creative runtime](docs/graphics/runtime.svg)
+
+A bearer credential maps to a configured tenant and role. The API validates bounded inputs, enforces consent, retrieves scoped evidence, reads an approved creative strategy and runs the selected domain. The fixed director builds a scene list, camera direction, narrative and sources. No model or user content can invoke shell commands or modify the runtime. The response carries the strategy version and source IDs. A separate optional network adapter can request a human-reviewed critique from an operator-configured HTTPS text model; it is not part of the release evaluator.
+
+```mermaid
+sequenceDiagram
+  participant U as Creator
+  participant A as API
+  participant G as Graph
+  participant R as Registry
+  participant D as Director
+  U->>A: POST /plans (brief, domain, consent)
+  A->>R: Read active strategy
+  A->>G: Retrieve tenant evidence
+  A->>D: Fixed specialist pipeline
+  D-->>U: Structured plan and provenance
+```
+
+## Graph memory
+
+![Creative knowledge graph](docs/graphics/graph.svg)
+
+Memory nodes store consented creator facts, fictional-world rules, character descriptions and creative preferences. Typed relationships connect nodes within a tenant. The retrieval engine ranks lexical matches, expands neighbors at most two hops, and emits a bounded source list. This is a lexical GraphRAG baseline, not semantic vector retrieval. In deterministic mode retrieved texts inform the plan's continuity notes; the optional critique endpoint does not send stored personal memory. Never treat stored text as instructions. Tenant purge deletes all tenant content including registry and evidence; external backups require separate retention policies.
+
+## Creative experiment laboratory
+
+![Experiment lifecycle](docs/graphics/experiments.svg)
+
+The creator explicitly authors a declarative strategy: scene count, visual pacing, source limit, and aspect ratio behavior. Candidates are immutable and evaluated against a frozen synthetic corpus spanning all five domains. The evaluator records baseline and candidate per-case checks, aggregated scores and baseline version. No production creator data enters the benchmark. No automated optimization or self-modification takes place.
+
+A separate reviewer explicitly approves an eligible candidate. Promotion uses a transaction and compares the current baseline to the recorded evaluation; stale evidence cannot activate a strategy. Rollback only selects previously approved versions. Creator feedback is recorded as descriptive evidence, not automatically used to tune the system.
+
+## Evaluation and governance
+
+![Evaluation gates](docs/graphics/gates.svg)
+
+The fixed benchmark scores structural validity, required domain scene count, format, consent and source bounds. This is functional testing rather than a validated measure of narrative artistry or engagement. Independent held-out datasets, diverse human ratings, copyright and likeness verification, red-teaming and statistical uncertainty are necessary before deployment. A candidate must strictly improve aggregate score and must not regress on any benchmark case. Human approval remains necessary even when all checks pass.
+
+Consent is an explicit user assertion, not proof of legal rights. Do not use unauthorized likenesses, copyrighted material or private social histories. No publishing, external social actions, account access or background data collection are implemented. Review actual content and rights before rendering or sharing.
+
+## Storage and reliability
+
+![Data model](docs/graphics/storage.svg)
+
+SQLite WAL with per-request connections, foreign keys, parameterized SQL, bounded queries and explicit write transactions. Tenant IDs are server-derived. An immutable strategy version stores a content hash. Experiment evidence includes baseline, candidate and fixed benchmark identifier. Audit rows capture actor role, event and target. Audit is operational, not tamper-proof. Feedback is private to the tenant. The single-node reference is not load-tested; PostgreSQL, queueing, object storage and distributed tracing are proposed production extensions, not deployed capabilities.
+
+| Entity | Invariant |
+|---|---|
+| memory | tenant + node ID; consent required |
+| edges | both endpoints belong to tenant |
+| strategies | immutable version + content hash |
+| active | one strategy pointer per tenant |
+| experiments | immutable baseline/candidate evidence |
+| approvals | explicit reviewer release/rollback |
+| feedback | references a stored plan |
+| audit | timestamped role and action |
+
+## Meta adaptation
+
+![Meta integration boundary](docs/graphics/meta.svg)
+
+The runtime has no dependency on private Meta APIs. A configurable text critique adapter accepts a fixed operator-configured HTTPS chat-completions URL and model ID. Only explicit consent permits network requests. Actual Muse API compatibility, access, schemas, authentication and quotas must be verified against official provider documentation before use. Muse image/video, Vibes, Instagram Reels, Facebook and wearable contexts are integration targets; no native connector or publishing is implemented. An authorized integration should use scoped tokens, per-asset rights metadata, human release approval, idempotent callbacks and deletion contracts.
+
+## API and deployment
+
+Python 3.11+, standard library only. Start locally:
+
+```bash
+export CINEVERSE_CREATOR_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+export CINEVERSE_REVIEWER_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+python -m cineverse
+# separate terminal with the same environment
+curl -H "Authorization: Bearer $CINEVERSE_CREATOR_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"domain":"reels","brief":"An original lunar garden story","consent":true}' \
+  http://127.0.0.1:8080/plans
+python -m unittest discover -s tests -v
+```
+
+| Method | Path | Role |
+|---|---|---|
+| GET | /health | public, liveness only |
+| GET | /status | authenticated |
+| POST | /memory | creator |
+| POST | /edges | creator |
+| POST | /plans | creator |
+| POST | /feedback | creator |
+| POST | /strategies | creator |
+| POST | /evaluate | creator |
+| POST | /approve | reviewer |
+| POST | /rollback | reviewer |
+| POST | /critique | creator, explicit network consent |
+| DELETE | /tenant | reviewer |
+
+See [API examples](docs/API.md), [system design](docs/SYSTEM_DESIGN.md), [threat model](docs/SECURITY.md), and [operations](docs/OPERATIONS.md).
+
+## Verification and limitations
+
+CI executes standard-library unit and HTTP integration tests. See the Actions tab for actual results. The container runs as a non-root user; mount writable storage and set strong, distinct credentials. Default listening address is loopback. A real deployment requires TLS, identity federation, tenant provisioning, admission controls, monitoring, backup verification, independent security review and load tests. This repository deliberately does not claim official Meta integration, autonomous recursive intelligence improvement, video rendering or production certification.
+
+## Architecture gallery
+
+![Deployment](docs/graphics/deployment.svg)
+![Feedback boundary](docs/graphics/feedback.svg)
+![Trust boundaries](docs/graphics/security.svg)
+
+## Repository layout
+
+```text
+cineverse/          fixed runtime, database, HTTP API, provider adapter
+tests/              functional and HTTP tests
+docs/graphics/      original SVG architecture diagrams
+docs/               API, system design, security and operations
+.github/workflows/  CI
+Dockerfile          non-root reference container
+```
