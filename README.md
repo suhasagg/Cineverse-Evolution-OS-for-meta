@@ -406,3 +406,19 @@ Dockerfile          non-root reference container
 ![Video intelligence feedback architecture](docs/graphics/video-intelligence.svg)
 
 The [Video Intelligence module](docs/VIDEO_INTELLIGENCE.md) adds revision-bound video registration, sampled frame/audio quality analysis, authorized aggregate metrics, scene retention, anonymized feedback proxies, reviewed semantic annotations, controlled experiment analysis, lexical creative graph retrieval, historical completion baselines, revenue metrics, private dashboard and human-approved draft refinement. Audience-informed story and media refinement: use separately reviewed video reports alongside the existing fictional-universe feedback registry; no automatic strategy promotion. Run `python video_intelligence.py --help` and `python -m unittest discover -s tests -p test_video_intelligence.py`. This is a local operator workflow, not a deployed semantic video model, automatic creative optimizer or verified live platform integration. No private viewer profiling or automatic publishing.
+
+
+### Advanced video intelligence: semantic analysis, experiments and refinement
+
+The [advanced implementation and runbook](docs/ADVANCED_VIDEO_INTELLIGENCE.md) extends the shared analytics engine with opt-in sampled-frame vision model calls, dense semantic scene embeddings linked to performance evidence, a fixed-horizon logistic forecasting candidate with chronological calibration and holdout scoring, approved FFmpeg variant regeneration, private consented randomized assignments and verified outcomes, Meta insights retrieval, and an authenticated read-only local portal. Evidence-driven creative iteration; no autonomous runtime modification. Run `python video_intelligence_advanced.py --help` and `python -m unittest discover -s tests -p 'test_video_intelligence*.py'`. Provider credentials, actual consent, verified reports and external acceptance tests are required. Native platform-level A/B rollout, full multimodal video/audio understanding, automatic scene synthesis, public SaaS and real commercial integrations are not claimed. Forecasting requires historical data and independent validation.
+
+```mermaid
+flowchart LR
+ A[Approved media] --> B[Sampled vision and embeddings]
+ B --> C[Scene evidence graph]
+ D[Authorized reports] --> C
+ C --> E[Human-approved edit]
+ E --> F[Private controlled experiment]
+ F --> G[Measured outcomes]
+ G --> C
+```
