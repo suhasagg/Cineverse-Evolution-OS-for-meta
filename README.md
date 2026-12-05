@@ -6,7 +6,65 @@
 
 CineVerse Evolution OS extends the five entertainment domains of [CineVerse for Meta](https://github.com/suhasagg/Agentic-Entertainment-and-Creator-Intelligence-OS-for-Meta) using the evidence registry and human-controlled evaluation patterns of [RecursiveAI OS](https://github.com/suhasagg/RecursiveAI-OS) and [MuseEvolution OS](https://github.com/suhasagg/MuseEvolution-OS-Personal-Superintelligence-Evolution-Platform-for-Meta). These are architectural references, not imported dependencies. This standalone service is unaffiliated with Meta.
 
-> Scope: a production-oriented reference for creative planning and controlled, human-authored strategy experiments. It is not a deployed or certified production service, a media generation model, or an autonomous recursively self-improving AI. No source rewriting, model-weight updates, autonomous strategy generation or automatic promotion. Native Muse/Vibes/Reels access is not included.
+> Scope: a production-oriented reference for creative planning and controlled, human-authored strategy experiments. It is not a deployed or certified production service, a media generation model, or an autonomous recursively self-improving AI. No source rewriting, model-weight updates, autonomous strategy generation or automatic promotion. Native Meta text and image API adapters are included in v0.2; live calls require credentials. No native Muse Video, Vibes or Reels publishing access.
+
+
+## v0.2 — Native Muse and cinematic studio
+
+![Native Muse architecture](docs/graphics/native-muse.svg)
+
+The new standalone studio CLI implements documented Meta Model API text completion and image generation at the official HTTPS origin. Muse Spark 1.3, Wonder 1.0 (preview) and Ember 1.0 support creative direction; Muse Image 1.0 produces still frames. No credentials have been supplied for live testing, so native protocol implementation is not an assertion of successful account access. See [Meta Model API documentation](https://dev.meta.ai/docs/overview).
+
+| Capability | Scope |
+|---|---|
+| Native text endpoint | Explicit operator request, fixed official URL |
+| Native image endpoint | One generated image per approved shot, inline PNG |
+| Offline media rendering | Procedural frames, cinematic camera motion, real H.264 MP4 |
+| Muse-assisted rendering | Generated stills animated and assembled locally; requires API key |
+| Native neural video generation | Not implemented; no documented video generation endpoint verified |
+| Creative experiments | Human-authored strategy comparison and independent approval |
+| Autonomous recursive self-improvement | Not implemented; no autonomous model or system modification |
+
+![Cinematic rendering](docs/graphics/cinema-render.svg)
+
+```mermaid
+sequenceDiagram
+  participant H as Human creator
+  participant S as Studio CLI
+  participant M as Meta Model API
+  participant F as FFmpeg
+  participant V as FFprobe
+  H->>S: Reviewed shot manifest
+  opt Explicit paid provider consent
+    S->>M: One image request per shot
+    M-->>S: Inline PNG
+  end
+  S->>F: Local image files and fixed filter
+  F-->>S: H.264 MP4
+  S->>V: Validate dimensions, codec and duration
+  V-->>S: Verification metadata
+  S-->>H: Private MP4 and hashed manifest
+```
+
+Local run (install FFmpeg with libx264 and ffprobe):
+
+```bash
+python -m cineverse.studio render --manifest examples/lunar-garden.json --output ./output/lunar
+```
+
+After configuring MODEL_API_KEY, explicitly opt in:
+
+```bash
+python -m cineverse.studio direct --model muse-spark-1.3 --brief "Original fictional lunar garden" --allow-network
+python -m cineverse.studio render --manifest examples/lunar-garden.json --output ./output/muse-lunar --muse --allow-network
+```
+
+A director response is untrusted text for human review, not an executable workflow. The creator authors a manifest before rendering. The renderer produces silent animatics with fixed camera motion, not full motion synthesis. It validates duration, dimensions and codec, and saves hashes and frames to a private output bundle.
+
+![Media trust boundaries](docs/graphics/media-security.svg)
+![Evolution scope](docs/graphics/evolution-boundary.svg)
+
+The research plane remains fixed and human-controlled: the existing strategy comparison, evidence registry and reviewer gate remain independent of media generation. No autonomous modification of source, evaluators, model weights or security controls. See [studio system design, API contract and runbook](docs/STUDIO.md) for request limits, provider verification, failure modes and deployment obligations.
 
 ## Contents
 - [Experience architecture](#experience-architecture)
@@ -31,7 +89,7 @@ CineVerse Evolution OS extends the five entertainment domains of [CineVerse for 
 | Reels universe | Hook, episode, continuity, vertical editor, caption | Portrait-oriented short-form plan |
 | Nostalgia | Curator, era design, story, archive rights, montage | Fictionalized memory-inspired plan |
 
-These are deterministic specialist roles in a fixed Python orchestrator, not separate autonomous LLM agents. All domains return structured text plans, not generated video. Reference clients can integrate the JSON contract into the earlier CineVerse experience UI.
+These are deterministic specialist roles in a fixed Python orchestrator, not separate autonomous LLM agents. All domain HTTP routes return structured text plans. The separate v0.2 studio CLI can render an approved shot manifest to an actual MP4 animatic. Reference clients can integrate the JSON contract into the earlier CineVerse experience UI.
 
 ## Runtime and creative specialists
 
@@ -96,11 +154,11 @@ SQLite WAL with per-request connections, foreign keys, parameterized SQL, bounde
 
 ![Meta integration boundary](docs/graphics/meta.svg)
 
-The runtime has no dependency on private Meta APIs. A configurable text critique adapter accepts a fixed operator-configured HTTPS chat-completions URL and model ID. Only explicit consent permits network requests. Actual Muse API compatibility, access, schemas, authentication and quotas must be verified against official provider documentation before use. Muse image/video, Vibes, Instagram Reels, Facebook and wearable contexts are integration targets; no native connector or publishing is implemented. An authorized integration should use scoped tokens, per-asset rights metadata, human release approval, idempotent callbacks and deletion contracts.
+The runtime has no dependency on private Meta APIs. The v0.2 studio additionally calls documented public Meta Model API text and image endpoints with an operator key. A configurable text critique adapter accepts a fixed operator-configured HTTPS chat-completions URL and model ID. Only explicit consent permits network requests. Actual Muse API compatibility, access, schemas, authentication and quotas must be verified against official provider documentation before use. Muse Image is now available through the studio adapter; Muse Video, Vibes, Instagram Reels, Facebook and wearable contexts remain integration targets; no publishing is implemented. An authorized integration should use scoped tokens, per-asset rights metadata, human release approval, idempotent callbacks and deletion contracts.
 
 ## API and deployment
 
-Python 3.11+, standard library only. Start locally:
+Python 3.11+, standard library for the service; studio rendering additionally requires FFmpeg and ffprobe. Start locally:
 
 ```bash
 export CINEVERSE_CREATOR_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
@@ -133,7 +191,7 @@ See [API examples](docs/API.md), [system design](docs/SYSTEM_DESIGN.md), [threat
 
 ## Verification and limitations
 
-CI executes standard-library unit and HTTP integration tests. See the Actions tab for actual results. The container runs as a non-root user; mount writable storage and set strong, distinct credentials. Default listening address is loopback. A real deployment requires TLS, identity federation, tenant provisioning, admission controls, monitoring, backup verification, independent security review and load tests. This repository deliberately does not claim official Meta integration, autonomous recursive intelligence improvement, video rendering or production certification.
+CI executes standard-library unit and HTTP integration tests. See the Actions tab for actual results. The container runs as a non-root user; mount writable storage and set strong, distinct credentials. Default listening address is loopback. A real deployment requires TLS, identity federation, tenant provisioning, admission controls, monitoring, backup verification, independent security review and load tests. This repository deliberately does not claim official Meta integration, autonomous recursive intelligence improvement, neural video generation or production certification. Local MP4 animatic rendering is provided by the studio.
 
 ## Architecture gallery
 

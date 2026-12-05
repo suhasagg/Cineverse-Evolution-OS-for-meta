@@ -1,0 +1,19 @@
+{
+  "title": "Lunar garden",
+  "aspect_ratio": "16:9",
+  "rights_confirmed": true,
+  "shots": [
+    {
+      "prompt": "Original fictional moon garden with glowing plants and distant mountains, wide establishing shot, no recognizable people or brands.",
+      "seconds": 3
+    },
+    {
+      "prompt": "Original fictional glowing blue flower in the same lunar garden, macro lens and gentle amber light.",
+      "seconds": 3
+    },
+    {
+      "prompt": "Original fictional sunrise over an alien garden, quiet reflective finale, cinematic composition.",
+      "seconds": 3
+    }
+  ]
+}
