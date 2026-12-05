@@ -1,5 +1,7 @@
 # CineVerse Evolution OS for Meta Muse
 
+> **README rendering:** Selected repository-hosted static SVG diagrams render inline. Other screenshots and architecture figures are provided as direct links, so opening this page does not load the entire gallery. Workflow source blocks use plain text instead of dynamic Mermaid rendering.
+
 **Creative intelligence • governed creative experiments • graph-grounded storytelling • independent Meta ecosystem reference**
 
 ![Platform overview](docs/graphics/platform.svg)
@@ -13,7 +15,7 @@ CineVerse Evolution OS extends the five entertainment domains of [CineVerse for 
 
 ## Visual architecture atlas
 
-Twelve additional repository-hosted SVG diagrams explain the implemented v0.4 design at platform, workflow, data and deployment levels. They are conceptual system diagrams, not product screenshots. The original 22 graphics remain below. All figures use relative paths and are stored in `docs/graphics/`.
+Twelve additional repository-hosted SVG diagrams explain the implemented v0.4 design at platform, workflow, data and deployment levels. They are conceptual system diagrams, not product screenshots. The original 22 graphics remain available as linked references below. All figures use relative paths and are stored in `docs/graphics/`.
 
 ### 01 — CineVerse Evolution OS
 
@@ -23,73 +25,73 @@ Twelve additional repository-hosted SVG diagrams explain the implemented v0.4 de
 
 ### 02 — Story refinement: critique → revise → compare
 
-![Story refinement: critique → revise → compare](docs/graphics/atlas-story-refinement-loop.svg)
+[Story refinement: critique → revise → compare](docs/graphics/atlas-story-refinement-loop.svg)
 
 **Story refinement.** A fixed canon and evaluator constrain a maximum of two content-revision attempts. Only non-regressing improvements are selected; creative judgment remains with the creator.
 
 ### 03 — Creative DNA: versioned narrative knowledge
 
-![Creative DNA: versioned narrative knowledge](docs/graphics/atlas-creative-dna-network.svg)
+[Creative DNA: versioned narrative knowledge](docs/graphics/atlas-creative-dna-network.svg)
 
 **Creative DNA graph.** Version, scene and canon references preserve traceable fictional continuity. The current graph export is explicit JSON, not an embedding index.
 
 ### 04 — Multimodal image refinement and quality gate
 
-![Multimodal image refinement and quality gate](docs/graphics/atlas-film-quality-gate.svg)
+[Multimodal image refinement and quality gate](docs/graphics/atlas-film-quality-gate.svg)
 
 **Image refinement.** Actual-frame pixel checks and optional Muse Spark vision scores compare a baseline and at most one repair candidate. The selected asset is used for cinematic composition.
 
 ### 05 — Audience feedback: from consent to pacing
 
-![Audience feedback: from consent to pacing](docs/graphics/atlas-audience-preference-funnel.svg)
+[Audience feedback: from consent to pacing](docs/graphics/atlas-audience-preference-funnel.svg)
 
 **Audience feedback.** Explicit ratings are deduplicated and screened for minimum evidence; pacing recommendations are optional and do not alter model parameters.
 
 ### 06 — Universe expansion: persistent approved timeline
 
-![Universe expansion: persistent approved timeline](docs/graphics/atlas-universe-timeline.svg)
+[Universe expansion: persistent approved timeline](docs/graphics/atlas-universe-timeline.svg)
 
 **Universe expansion.** Author-defined plot seeds use the last approved episode outcome. Draft review checks the current parent and hash before timeline activation.
 
 ### 07 — Cross-film preference evidence
 
-![Cross-film preference evidence](docs/graphics/atlas-cross-film-example.svg)
+[Cross-film preference evidence](docs/graphics/atlas-cross-film-example.svg)
 
 **Cross-film example.** The illustrative chart makes equal-film weighting concrete. A tie produces no recommendation even when one film has many more voters.
 
 ### 08 — Native Meta Muse provider contracts
 
-![Native Meta Muse provider contracts](docs/graphics/atlas-muse-routing.svg)
+[Native Meta Muse provider contracts](docs/graphics/atlas-muse-routing.svg)
 
 **Meta Muse gateway.** Fixed official API origin, explicit network consent and separate text, image and vision contracts. Live acceptance testing is still required.
 
 ### 09 — Cinematic media pipeline: frames to MP4
 
-![Cinematic media pipeline: frames to MP4](docs/graphics/atlas-render-sequence.svg)
+[Cinematic media pipeline: frames to MP4](docs/graphics/atlas-render-sequence.svg)
 
 **Cinematic composition.** Approved manifests become normalized still-image segments, concatenated H.264 video and a verified private bundle.
 
 ### 10 — Persistent universe and rating data model
 
-![Persistent universe and rating data model](docs/graphics/atlas-workspace-er.svg)
+[Persistent universe and rating data model](docs/graphics/atlas-workspace-er.svg)
 
 **Data model.** The universe registry uses relational constraints for ratings, film ownership and episode lineage. Its local database is distinct from the HTTP service.
 
 ### 11 — Operational trust and deployment boundaries
 
-![Operational trust and deployment boundaries](docs/graphics/atlas-deployment-isolation.svg)
+[Operational trust and deployment boundaries](docs/graphics/atlas-deployment-isolation.svg)
 
 **Operational isolation.** Shows private CLI storage, tenant service storage, optional egress and external deployment responsibilities. The reference has not been production-certified.
 
 ### 12 — Capability boundaries and verification status
 
-![Capability boundaries and verification status](docs/graphics/atlas-capability-map.svg)
+[Capability boundaries and verification status](docs/graphics/atlas-capability-map.svg)
 
 **Capability status.** Separates committed implementation, limited or unverified capabilities, and deliberately unimplemented functionality.
 
 ## v0.4 — Audience-informed cinematic universe
 
-![Audience evidence](docs/graphics/audience-evidence.svg)
+[Audience evidence](docs/graphics/audience-evidence.svg)
 
 A private SQLite registry now accumulates explicit consented ratings for multiple films, computes fixed descriptive audience preference summaries, and supports operator-triggered sequel drafting from a persistent fictional canon. It is not an autonomous AI self-improvement system. No model, source code, evaluator or security policy is modified.
 
@@ -104,15 +106,15 @@ A private SQLite registry now accumulates explicit consented ratings for multipl
 | Continuous improvement of AI capabilities | Not implemented or demonstrated |
 | Autonomous recursive AI self-improvement | Not implemented |
 
-![Cross-film evidence](docs/graphics/cross-film.svg)
+[Cross-film evidence](docs/graphics/cross-film.svg)
 
 The fixed preference report uses at least three ratings per film and two eligible films, with an additional ten-percentage-point margin between the leading and second pacing preference. Ratings are descriptive, not a measure of causal improvement. The author chooses whether to apply the preference to the next draft. No behavioral targeting or model training.
 
-![Universe lineage](docs/graphics/universe-lineage.svg)
+[Universe lineage](docs/graphics/universe-lineage.svg)
 
 ### Universe episode lifecycle
 
-```mermaid
+```text
 flowchart LR
   C[Immutable canon] --> D[Private episode draft]
   P[Last approved outcome] --> D
@@ -136,7 +138,7 @@ See [Cinematic universe architecture, data model, preference calculation, API an
 
 ## v0.3 — Self-evolving stories and creative media drafts
 
-![Creative content evolution](docs/graphics/creative-evolution.svg)
+[Creative content evolution](docs/graphics/creative-evolution.svg)
 
 CineVerse now supports bounded, per-artifact refinement of fictional story drafts and generated cinematic stills. It keeps the world and character canon fixed, records all story revisions, compares candidate content under fixed criteria, and creates a private animatic from selected frames. The AI runtime, models, policies and evaluators do not modify themselves.
 
@@ -153,13 +155,13 @@ CineVerse now supports bounded, per-artifact refinement of fictional story draft
 | Audience evaluation | Human version-specific ratings and notes |
 | Autonomous AI self-modification | Not implemented; content revisions only |
 
-![Story evolution](docs/graphics/story-lineage.svg)
+[Story evolution](docs/graphics/story-lineage.svg)
 
 ### Story design
 
 The creator supplies a fictional canon: protagonist, world, goal, obstacle, resolution and named facts. Scene identity and order remain stable across revisions. A deterministic evaluator records individual checks and weaknesses. Up to two candidate drafts may be produced using template repair or a live Muse call. Only strict, non-regressing structural gains select a candidate. The output includes all drafts, hashes, parent relationships, selected story, creative graph and editable shot manifest. A creator must review meaning and rights; higher structural scores do not establish better artistic prose.
 
-```mermaid
+```text
 flowchart TD
   C[Fixed canon and initial draft] --> E[Fixed story critic]
   E --> R[Bounded content revision]
@@ -178,7 +180,7 @@ python -m cineverse.creative story --input examples/evolving-story.json --output
 python -m cineverse.creative story --input examples/evolving-story.json --output output/live-story --muse --allow-network
 ```
 
-![Visual refinement](docs/graphics/visual-refinement.svg)
+[Visual refinement](docs/graphics/visual-refinement.svg)
 
 ### Media refinement and multimodal feedback
 
@@ -191,7 +193,7 @@ python -m cineverse.creative media --manifest output/live-story/manifest.json --
 
 Network call limits: 2 story revisions; for media at most 12 image calls plus 12 optional visual critiques. No background loops, automatic retries or publication. The CLI works locally; it does not expose a new HTTP endpoint.
 
-![Creative review](docs/graphics/creative-review.svg)
+[Creative review](docs/graphics/creative-review.svg)
 
 ### Human preference and creative evidence
 
@@ -201,7 +203,7 @@ Read the detailed [Creative Evolution system design and runbook](docs/CREATIVE_E
 
 ## v0.2 — Native Muse and cinematic studio
 
-![Native Muse architecture](docs/graphics/native-muse.svg)
+[Native Muse architecture](docs/graphics/native-muse.svg)
 
 The new standalone studio CLI implements documented Meta Model API text completion and image generation at the official HTTPS origin. Muse Spark 1.3, Wonder 1.0 (preview) and Ember 1.0 support creative direction; Muse Image 1.0 produces still frames. No credentials have been supplied for live testing, so native protocol implementation is not an assertion of successful account access. See [Meta Model API documentation](https://dev.meta.ai/docs/overview).
 
@@ -215,9 +217,9 @@ The new standalone studio CLI implements documented Meta Model API text completi
 | Creative experiments | Human-authored strategy comparison and independent approval |
 | Autonomous recursive self-improvement | Not implemented; no autonomous model or system modification |
 
-![Cinematic rendering](docs/graphics/cinema-render.svg)
+[Cinematic rendering](docs/graphics/cinema-render.svg)
 
-```mermaid
+```text
 sequenceDiagram
   participant H as Human creator
   participant S as Studio CLI
@@ -251,8 +253,8 @@ python -m cineverse.studio render --manifest examples/lunar-garden.json --output
 
 A director response is untrusted text for human review, not an executable workflow. The creator authors a manifest before rendering. The renderer produces silent animatics with fixed camera motion, not full motion synthesis. It validates duration, dimensions and codec, and saves hashes and frames to a private output bundle.
 
-![Media trust boundaries](docs/graphics/media-security.svg)
-![Evolution scope](docs/graphics/evolution-boundary.svg)
+[Media trust boundaries](docs/graphics/media-security.svg)
+[Evolution scope](docs/graphics/evolution-boundary.svg)
 
 The research plane remains fixed and human-controlled: the existing strategy comparison, evidence registry and reviewer gate remain independent of media generation. No autonomous modification of source, evaluators, model weights or security controls. See [studio system design, API contract and runbook](docs/STUDIO.md) for request limits, provider verification, failure modes and deployment obligations.
 
@@ -269,7 +271,7 @@ The research plane remains fixed and human-controlled: the existing strategy com
 
 ## Experience architecture
 
-![Five experiences](docs/graphics/domains.svg)
+[Five experiences](docs/graphics/domains.svg)
 
 | Domain | Creative specialists | Output |
 |---|---|---|
@@ -283,11 +285,11 @@ These are deterministic specialist roles in a fixed Python orchestrator, not sep
 
 ## Runtime and creative specialists
 
-![Creative runtime](docs/graphics/runtime.svg)
+[Creative runtime](docs/graphics/runtime.svg)
 
 A bearer credential maps to a configured tenant and role. The API validates bounded inputs, enforces consent, retrieves scoped evidence, reads an approved creative strategy and runs the selected domain. The fixed director builds a scene list, camera direction, narrative and sources. No model or user content can invoke shell commands or modify the runtime. The response carries the strategy version and source IDs. A separate optional network adapter can request a human-reviewed critique from an operator-configured HTTPS text model; it is not part of the release evaluator.
 
-```mermaid
+```text
 sequenceDiagram
   participant U as Creator
   participant A as API
@@ -303,13 +305,13 @@ sequenceDiagram
 
 ## Graph memory
 
-![Creative knowledge graph](docs/graphics/graph.svg)
+[Creative knowledge graph](docs/graphics/graph.svg)
 
 Memory nodes store consented creator facts, fictional-world rules, character descriptions and creative preferences. Typed relationships connect nodes within a tenant. The retrieval engine ranks lexical matches, expands neighbors at most two hops, and emits a bounded source list. This is a lexical GraphRAG baseline, not semantic vector retrieval. In deterministic mode retrieved texts inform the plan's continuity notes; the optional critique endpoint does not send stored personal memory. Never treat stored text as instructions. Tenant purge deletes all tenant content including registry and evidence; external backups require separate retention policies.
 
 ## Creative experiment laboratory
 
-![Experiment lifecycle](docs/graphics/experiments.svg)
+[Experiment lifecycle](docs/graphics/experiments.svg)
 
 The creator explicitly authors a declarative strategy: scene count, visual pacing, source limit, and aspect ratio behavior. Candidates are immutable and evaluated against a frozen synthetic corpus spanning all five domains. The evaluator records baseline and candidate per-case checks, aggregated scores and baseline version. No production creator data enters the benchmark. No automated optimization or self-modification takes place.
 
@@ -317,7 +319,7 @@ A separate reviewer explicitly approves an eligible candidate. Promotion uses a 
 
 ## Evaluation and governance
 
-![Evaluation gates](docs/graphics/gates.svg)
+[Evaluation gates](docs/graphics/gates.svg)
 
 The fixed benchmark scores structural validity, required domain scene count, format, consent and source bounds. This is functional testing rather than a validated measure of narrative artistry or engagement. Independent held-out datasets, diverse human ratings, copyright and likeness verification, red-teaming and statistical uncertainty are necessary before deployment. A candidate must strictly improve aggregate score and must not regress on any benchmark case. Human approval remains necessary even when all checks pass.
 
@@ -325,7 +327,7 @@ Consent is an explicit user assertion, not proof of legal rights. Do not use una
 
 ## Storage and reliability
 
-![Data model](docs/graphics/storage.svg)
+[Data model](docs/graphics/storage.svg)
 
 SQLite WAL with per-request connections, foreign keys, parameterized SQL, bounded queries and explicit write transactions. Tenant IDs are server-derived. An immutable strategy version stores a content hash. Experiment evidence includes baseline, candidate and fixed benchmark identifier. Audit rows capture actor role, event and target. Audit is operational, not tamper-proof. Feedback is private to the tenant. The single-node reference is not load-tested; PostgreSQL, queueing, object storage and distributed tracing are proposed production extensions, not deployed capabilities.
 
@@ -342,7 +344,7 @@ SQLite WAL with per-request connections, foreign keys, parameterized SQL, bounde
 
 ## Meta adaptation
 
-![Meta integration boundary](docs/graphics/meta.svg)
+[Meta integration boundary](docs/graphics/meta.svg)
 
 The runtime has no dependency on private Meta APIs. The v0.2 studio additionally calls documented public Meta Model API text and image endpoints with an operator key. A configurable text critique adapter accepts a fixed operator-configured HTTPS chat-completions URL and model ID. Only explicit consent permits network requests. Actual Muse API compatibility, access, schemas, authentication and quotas must be verified against official provider documentation before use. Muse Image is now available through the studio adapter; Muse Video, Vibes, Instagram Reels, Facebook and wearable contexts remain integration targets; no publishing is implemented. An authorized integration should use scoped tokens, per-asset rights metadata, human release approval, idempotent callbacks and deletion contracts.
 
@@ -385,9 +387,9 @@ CI executes standard-library unit and HTTP integration tests. See the Actions ta
 
 ## Architecture gallery
 
-![Deployment](docs/graphics/deployment.svg)
-![Feedback boundary](docs/graphics/feedback.svg)
-![Trust boundaries](docs/graphics/security.svg)
+[Deployment](docs/graphics/deployment.svg)
+[Feedback boundary](docs/graphics/feedback.svg)
+[Trust boundaries](docs/graphics/security.svg)
 
 ## Repository layout
 
@@ -400,25 +402,101 @@ docs/               API, system design, security and operations
 Dockerfile          non-root reference container
 ```
 
+## Commercial, studio and celebrity video intelligence — system design
 
-## Celebrity Creative Intelligence and Video Analytics
+**Focus:** Cross-film evidence, bounded narrative evolution and creative review.
 
-![Video intelligence feedback architecture](docs/graphics/video-intelligence.svg)
+The existing fictional-world canon, story and image revision, fixed evaluators, consented audience preferences, persistent private universe registry and bounded strategy experiments remain the foundation. Audience-informed video reports may be reviewed alongside those records, but there is no automatic join to the universe database, autonomous strategy promotion, source rewriting, model-weight update or recursive intelligence improvement. The shared creator commerce and studio acquisition modules are not installed in this repository; authorized releases and royalty workflows belong to the other CineVerse repositories.
 
-The [Video Intelligence module](docs/VIDEO_INTELLIGENCE.md) adds revision-bound video registration, sampled frame/audio quality analysis, authorized aggregate metrics, scene retention, anonymized feedback proxies, reviewed semantic annotations, controlled experiment analysis, lexical creative graph retrieval, historical completion baselines, revenue metrics, private dashboard and human-approved draft refinement. Audience-informed story and media refinement: use separately reviewed video reports alongside the existing fictional-universe feedback registry; no automatic strategy promotion. Run `python video_intelligence.py --help` and `python -m unittest discover -s tests -p test_video_intelligence.py`. This is a local operator workflow, not a deployed semantic video model, automatic creative optimizer or verified live platform integration. No private viewer profiling or automatic publishing.
+![Repository-specific rights and production workflow](docs/graphics/readme-rights-workflow.svg)
 
+### Commercial scope
 
-### Advanced video intelligence: semantic analysis, experiments and refinement
+This repository does not contain the actor licensing catalogue, public upload, revenue/royalty or acquisition modules. Use the independent [creator commerce repository](https://github.com/suhasagg/CineVerse-Agentic-Entertainment-OS) or [studio acquisition repository](https://github.com/suhasagg/Agentic-Entertainment-and-Creator-Intelligence-OS-for-Netflix) for those separate workflows. Existing fictional-world canon, bounded creative critique and consented cross-film audience preferences are not celebrity licence grants. No automatic external release or settlement is supplied.
 
-The [advanced implementation and runbook](docs/ADVANCED_VIDEO_INTELLIGENCE.md) extends the shared analytics engine with opt-in sampled-frame vision model calls, dense semantic scene embeddings linked to performance evidence, a fixed-horizon logistic forecasting candidate with chronological calibration and holdout scoring, approved FFmpeg variant regeneration, private consented randomized assignments and verified outcomes, Meta insights retrieval, and an authenticated read-only local portal. Evidence-driven creative iteration; no autonomous runtime modification. Run `python video_intelligence_advanced.py --help` and `python -m unittest discover -s tests -p 'test_video_intelligence*.py'`. Provider credentials, actual consent, verified reports and external acceptance tests are required. Native platform-level A/B rollout, full multimodal video/audio understanding, automatic scene synthesis, public SaaS and real commercial integrations are not claimed. Forecasting requires historical data and independent validation.
+### Video intelligence and celebrity creative analytics
 
-```mermaid
-flowchart LR
- A[Approved media] --> B[Sampled vision and embeddings]
- B --> C[Scene evidence graph]
- D[Authorized reports] --> C
- C --> E[Human-approved edit]
- E --> F[Private controlled experiment]
- F --> G[Measured outcomes]
- G --> C
+See [baseline implementation](video_intelligence.py), [video intelligence architecture](docs/VIDEO_INTELLIGENCE.md), [advanced implementation](video_intelligence_advanced.py) and [advanced runbook](docs/ADVANCED_VIDEO_INTELLIGENCE.md).
+
+![Revision-bound video intelligence workflow](docs/graphics/readme-intelligence-workflow.svg)
+
+The modules operate on an explicitly authorized performer/creator/project/revision and exact local video hash. They use a private SQLite evidence ledger. Imported reports are tied to platform, channel, remote video ID, date window and evidence hash. Report periods cannot overlap for the same remote video; a remote ID cannot be attached to a different video revision. The operator must validate report semantics, permissions and source authenticity.
+
+#### Video, scene and audience intelligence
+
+| Capability | Implementation and interpretation |
+|---|---|
+| Video understanding | FFprobe stream, duration and resolution metadata; FFmpeg sampled grayscale frames; optional configured vision model analyzes up to ten scenes, three sampled frames per scene. This is not continuous video/audio understanding. |
+| Scene segmentation | Operator-provided contiguous timestamp manifest plus sampled hard-cut candidates. Not exact automated shot boundary detection. |
+| Cinematic quality | Dark/bright frame fractions, frame differences, sampled audio levels and missing-audio checks. Annotated continuity, visual artifact and sound findings are reviewed by a human. |
+| Audience retention | Timestamp samples mapped to scene starts/ends with bounded tolerance. Large observed drop-offs produce draft recommendations; not causal attribution or unique-viewer survival. Repeated viewing can exceed 100%. |
+| Engagement and watch duration | Actions per view and average watch seconds; completion rate only if supplied with compatible definition. No invented or cross-platform-equivalent metrics. |
+| Audience sentiment | Aggregate English lexical positive/negative/unknown proxy; raw feedback is not persisted. No validated multilingual or emotion model. |
+| Celebrity brand intelligence | Authorized performer ID, genre and scene tags plus reviewed brand safety annotations. No biometric recognition, sensitive inference or automatic reputation scoring. |
+| Narrative intelligence | Scene-tagged outcomes, dialogue/action/hook/ending comparisons and evidence-backed edit suggestions. |
+| Trailer, product placement and sport | Tagged scene and review evidence for editorial assessment; no automatic sports action recognition, ad conversion attribution or endorsement verification. |
+| Multilingual and digital-actor quality | Reviewed subtitle, dubbing and consistency notes. No automatic translation, likeness matching or audio semantic quality model. |
+| Safety and copyright | Reviewed human/model annotations; a hold blocks draft refinement. No automatic copyright matching or safety certification. |
+| Commercial performance | Imported revenue, per-thousand-view rate and creator dashboard. Use the separate commercial ledger for finalized payable receipts where installed. |
+| Historical trends | Descriptive completion baselines across at least five distinct videos. Not an expected future revenue estimate. |
+
+#### Semantic creative memory and retrieval
+
+The lexical graph links performer, franchise, genre, scenes and metric IDs. The advanced layer sends explicitly approved sampled frames to a configured vision endpoint; structured observations remain unreviewed until operator approval. Reviewed scene descriptions are embedded using a configured embedding API. Normalized cosine search retrieves up to ten distinct scene hits with their report IDs and contextual evidence. This is actual dense-vector retrieval plus evidence links, not a distributed GraphRAG database, automatic LLM legal reasoning or fully autonomous creative learning.
+
+#### Predictive intelligence
+
+The training path estimates the probability of reaching a specified views threshold within a fixed 1–90 day horizon, using only pre-release metadata features (duration, scene count, exposure, cut candidates and audio presence). It requires at least 100 distinct videos with authorized reports covering a consistent horizon; the chronological 60/20/20 train, calibration and test split must contain both target classes. A regularized logistic model is calibrated on the middle split and evaluated on held-out Brier score and reliability bins against a training-prevalence baseline. Inference is held when the candidate does not beat that baseline. No trained celebrity model, demonstrated commercial accuracy, prospective validation, causal predictor or revenue forecast is supplied.
+
+#### Creative refinement and experimentation
+
+1. Register a rights-cleared rendered version and import authorized metrics.
+2. Examine scene-level retention, aggregate feedback, quality checks and reviewed safety annotations.
+3. Approve a draft direction and preserve a hash of the evidence report.
+4. Explicitly authorize a new FFmpeg clip variant; recheck the input hash and rights, block unresolved holds, write a new private MP4 without overwriting the source.
+5. Register the revised video as a distinct revision. New generated scenes can be produced separately using existing authorized creative workflows; the intelligence module does not automatically invoke generation providers.
+6. Run a private controlled experiment with consented participants, stable pseudonymous randomized assignment, participant cap and one verified binary completion outcome per assignment. Delivery of the assigned video is manual.
+7. Compare completion differences and an approximate unadjusted 95% interval only when sample/completeness checks pass. No automatic rollout or claims of causal improvement from observational data.
+8. Review and approve the next brief, then repeat with new measured outcomes.
+
+The refinement path edits actual video bytes for a trimmed variant. It does not generate replacement scenes, rewrite models, autonomously optimize the runtime or publish externally.
+
+#### Platform reporting and portal
+
+- YouTube Analytics adapter: desktop OAuth read-only scope, raw aggregate and retention reports for an authorized video. Operator maps response columns and converts units; live channel access required.
+- Meta Graph adapter: configured Graph API version, authorized token, verified media ID and metric field list; raw response requires explicit normalization. No native Meta A/B traffic control.
+- Studio reporting: authorized aggregate import only; no Netflix private audience data or streaming telemetry connection.
+- Read-only authenticated local portal: loopback-bound HTTP, token-to-creator mapping, HTML dashboard and JSON report endpoints; ownership checks and no state-changing routes. No public multi-tenant celebrity SaaS, browser login or production identity service.
+
+### System design and data boundaries
+
+| Layer | Responsibility |
+|---|---|
+| Existing creative studio | Planning, specialist agents, media generation adapters, assembly, existing approvals and manual handoff. |
+| Rights/consent boundary | Verify permission and provenance outside the app; scope actor, asset, project, revision and external processing. |
+| Evidence storage | SQLite transactions and immutable IDs for registered videos, reports, annotations, semantic observations, embeddings, models, edits, trials, assignments and outcomes. |
+| Media inspection | Bounded local FFprobe/FFmpeg operations, optional external vision/embedding calls with explicit consent. Untrusted media requires sandboxing. |
+| Analysis | Deterministic statistics, reviewed annotation holds, graph retrieval and descriptive/predictive evaluation. |
+| Human-controlled actions | Review model observations, explicitly authorize private edits and experiments, independently approve distribution. |
+| Presentation | JSON reports, private HTML summaries, read-only local portal and linked architecture gallery. |
+
+### Run and validate
+
+From the repository root, use Python 3.10+ for these independent modules (the existing creative runtime may require a newer Python version), FFmpeg and FFprobe for local media analysis. Keep the ledger, tokens, client secrets, real videos and private data outside the checkout.
+
+```sh
+python video_intelligence.py --help
+python video_intelligence_advanced.py --help
+python video_intelligence.py --db /private/creative.db report --video VIDEO_ID --metric REPORT_ID
+python video_intelligence.py --db /private/creative.db dashboard-html --creator CREATOR_ID > /private/dashboard.html
+python video_intelligence_advanced.py --db /private/creative.db serve --port 8787
+python -m unittest discover -s tests -p 'test_video_intelligence*.py'
 ```
+
+For the portal configure VIDEO_PORTAL_TOKENS as a map of strong tokens to creator IDs. Configure VIDEO_OPENAI_API_KEY, VIDEO_VISION_MODEL and VIDEO_EMBED_MODEL only after confirming external processing permission and provider access; configure VIDEO_META_TOKEN and VIDEO_META_GRAPH_VERSION for authorized Meta reporting. Complete JSON fixture schemas, example commands, scope, limitations and review steps are in the linked runbooks and tests.
+
+### Verification and production readiness
+
+The committed baseline and advanced modules include regression tests for retention, feedback, duplicate periods, rights holds, experiment comparison, ownership scope, private trial assignment, model fitting and semantic evidence search. These use synthetic data and mocked media/provider paths where applicable. A committed test is not proof of a passing test run. Check GitHub Actions and run local tests before relying on the implementation.
+
+**Still required:** full video/audio semantic models, automatic rights-reviewed replacement-scene generation, native platform A/B traffic allocation, validated production forecasting, live provider acceptance tests, signed rights verification and revocation/deletion workflows, secure production identity and tenant isolation, media sandboxing, scaling and privacy controls. No independent production certification, actual celebrity agreement, direct Netflix integration, guaranteed monetization or automated payment is claimed.
