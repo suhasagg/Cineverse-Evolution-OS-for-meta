@@ -399,3 +399,10 @@ docs/               API, system design, security and operations
 .github/workflows/  CI
 Dockerfile          non-root reference container
 ```
+
+
+## Celebrity Creative Intelligence and Video Analytics
+
+![Video intelligence feedback architecture](docs/graphics/video-intelligence.svg)
+
+The [Video Intelligence module](docs/VIDEO_INTELLIGENCE.md) adds revision-bound video registration, sampled frame/audio quality analysis, authorized aggregate metrics, scene retention, anonymized feedback proxies, reviewed semantic annotations, controlled experiment analysis, lexical creative graph retrieval, historical completion baselines, revenue metrics, private dashboard and human-approved draft refinement. Audience-informed story and media refinement: use separately reviewed video reports alongside the existing fictional-universe feedback registry; no automatic strategy promotion. Run `python video_intelligence.py --help` and `python -m unittest discover -s tests -p test_video_intelligence.py`. This is a local operator workflow, not a deployed semantic video model, automatic creative optimizer or verified live platform integration. No private viewer profiling or automatic publishing.
