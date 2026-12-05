@@ -11,6 +11,82 @@ CineVerse Evolution OS extends the five entertainment domains of [CineVerse for 
 
 
 
+## Visual architecture atlas
+
+Twelve additional repository-hosted SVG diagrams explain the implemented v0.4 design at platform, workflow, data and deployment levels. They are conceptual system diagrams, not product screenshots. The original 22 graphics remain below. All figures use relative paths and are stored in `docs/graphics/`.
+
+### 01 — CineVerse Evolution OS
+
+![CineVerse Evolution OS](docs/graphics/atlas-full-platform.svg)
+
+**System landscape.** Shows the creative runtime, private universe registry, story and media refinement, Meta Muse adapters, cinematic rendering and feedback. The arrows express conceptual integration; the CLI and HTTP surfaces are not a single automated workflow.
+
+### 02 — Story refinement: critique → revise → compare
+
+![Story refinement: critique → revise → compare](docs/graphics/atlas-story-refinement-loop.svg)
+
+**Story refinement.** A fixed canon and evaluator constrain a maximum of two content-revision attempts. Only non-regressing improvements are selected; creative judgment remains with the creator.
+
+### 03 — Creative DNA: versioned narrative knowledge
+
+![Creative DNA: versioned narrative knowledge](docs/graphics/atlas-creative-dna-network.svg)
+
+**Creative DNA graph.** Version, scene and canon references preserve traceable fictional continuity. The current graph export is explicit JSON, not an embedding index.
+
+### 04 — Multimodal image refinement and quality gate
+
+![Multimodal image refinement and quality gate](docs/graphics/atlas-film-quality-gate.svg)
+
+**Image refinement.** Actual-frame pixel checks and optional Muse Spark vision scores compare a baseline and at most one repair candidate. The selected asset is used for cinematic composition.
+
+### 05 — Audience feedback: from consent to pacing
+
+![Audience feedback: from consent to pacing](docs/graphics/atlas-audience-preference-funnel.svg)
+
+**Audience feedback.** Explicit ratings are deduplicated and screened for minimum evidence; pacing recommendations are optional and do not alter model parameters.
+
+### 06 — Universe expansion: persistent approved timeline
+
+![Universe expansion: persistent approved timeline](docs/graphics/atlas-universe-timeline.svg)
+
+**Universe expansion.** Author-defined plot seeds use the last approved episode outcome. Draft review checks the current parent and hash before timeline activation.
+
+### 07 — Cross-film preference evidence
+
+![Cross-film preference evidence](docs/graphics/atlas-cross-film-example.svg)
+
+**Cross-film example.** The illustrative chart makes equal-film weighting concrete. A tie produces no recommendation even when one film has many more voters.
+
+### 08 — Native Meta Muse provider contracts
+
+![Native Meta Muse provider contracts](docs/graphics/atlas-muse-routing.svg)
+
+**Meta Muse gateway.** Fixed official API origin, explicit network consent and separate text, image and vision contracts. Live acceptance testing is still required.
+
+### 09 — Cinematic media pipeline: frames to MP4
+
+![Cinematic media pipeline: frames to MP4](docs/graphics/atlas-render-sequence.svg)
+
+**Cinematic composition.** Approved manifests become normalized still-image segments, concatenated H.264 video and a verified private bundle.
+
+### 10 — Persistent universe and rating data model
+
+![Persistent universe and rating data model](docs/graphics/atlas-workspace-er.svg)
+
+**Data model.** The universe registry uses relational constraints for ratings, film ownership and episode lineage. Its local database is distinct from the HTTP service.
+
+### 11 — Operational trust and deployment boundaries
+
+![Operational trust and deployment boundaries](docs/graphics/atlas-deployment-isolation.svg)
+
+**Operational isolation.** Shows private CLI storage, tenant service storage, optional egress and external deployment responsibilities. The reference has not been production-certified.
+
+### 12 — Capability boundaries and verification status
+
+![Capability boundaries and verification status](docs/graphics/atlas-capability-map.svg)
+
+**Capability status.** Separates committed implementation, limited or unverified capabilities, and deliberately unimplemented functionality.
+
 ## v0.4 — Audience-informed cinematic universe
 
 ![Audience evidence](docs/graphics/audience-evidence.svg)
