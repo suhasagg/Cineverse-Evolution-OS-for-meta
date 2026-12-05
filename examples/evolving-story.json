@@ -1,0 +1,52 @@
+{
+  "canon": {
+    "title": "The Lunar Garden",
+    "protagonist": "Mira",
+    "world": "Lunar Garden",
+    "goal": "restore the seed vault",
+    "obstacle": "a broken water channel",
+    "resolution": "the garden blooms",
+    "facts": [
+      {
+        "id": "coat",
+        "text": "amber coat"
+      },
+      {
+        "id": "light",
+        "text": "blue lantern"
+      }
+    ],
+    "rights_confirmed": true
+  },
+  "draft": {
+    "scenes": [
+      {
+        "id": "s1",
+        "beat": "setup",
+        "text": "Mira arrives.",
+        "goal": "",
+        "conflict": "",
+        "outcome": "",
+        "facts": []
+      },
+      {
+        "id": "s2",
+        "beat": "conflict",
+        "text": "A problem appears.",
+        "goal": "",
+        "conflict": "",
+        "outcome": "",
+        "facts": []
+      },
+      {
+        "id": "s3",
+        "beat": "resolution",
+        "text": "The journey ends.",
+        "goal": "",
+        "conflict": "",
+        "outcome": "",
+        "facts": []
+      }
+    ]
+  }
+}

@@ -9,6 +9,72 @@ CineVerse Evolution OS extends the five entertainment domains of [CineVerse for 
 > Scope: a production-oriented reference for creative planning and controlled, human-authored strategy experiments. It is not a deployed or certified production service, a media generation model, or an autonomous recursively self-improving AI. No source rewriting, model-weight updates, autonomous strategy generation or automatic promotion. Native Meta text and image API adapters are included in v0.2; live calls require credentials. No native Muse Video, Vibes or Reels publishing access.
 
 
+
+## v0.3 — Self-evolving stories and creative media drafts
+
+![Creative content evolution](docs/graphics/creative-evolution.svg)
+
+CineVerse now supports bounded, per-artifact refinement of fictional story drafts and generated cinematic stills. It keeps the world and character canon fixed, records all story revisions, compares candidate content under fixed criteria, and creates a private animatic from selected frames. The AI runtime, models, policies and evaluators do not modify themselves.
+
+| Component | Implementation |
+| --- | --- |
+| Story evolution | Fixed canon, scene identities, bounded candidate revisions, lineage |
+| Narrative critic | Fixed structural and lexical rubric; semantic review remains human |
+| Screenplay repair | Offline template repair or opt-in native Muse Spark prose revision |
+| World continuity | Canon fact references and shared scene anchors |
+| Creative DNA graph | Export of version, scene and canon relationships |
+| Visual critic | FFmpeg pixel checks plus optional actual-image Muse Spark evaluation |
+| Scene refinement | One repair candidate per failing shot, strict non-regression selection |
+| Cinematic output | Selected stills rendered to verified private H.264 animatic |
+| Audience evaluation | Human version-specific ratings and notes |
+| Autonomous AI self-modification | Not implemented; content revisions only |
+
+![Story evolution](docs/graphics/story-lineage.svg)
+
+### Story design
+
+The creator supplies a fictional canon: protagonist, world, goal, obstacle, resolution and named facts. Scene identity and order remain stable across revisions. A deterministic evaluator records individual checks and weaknesses. Up to two candidate drafts may be produced using template repair or a live Muse call. Only strict, non-regressing structural gains select a candidate. The output includes all drafts, hashes, parent relationships, selected story, creative graph and editable shot manifest. A creator must review meaning and rights; higher structural scores do not establish better artistic prose.
+
+```mermaid
+flowchart TD
+  C[Fixed canon and initial draft] --> E[Fixed story critic]
+  E --> R[Bounded content revision]
+  R --> V[Validate schema and scene identities]
+  V --> G{Strict gain without regression?}
+  G -->|Yes| P[Select improved private draft]
+  G -->|No| B[Keep previous draft]
+  P --> L[Version and canon graph]
+  B --> L
+  L --> H[Human review and manifest]
+```
+
+```bash
+python -m cineverse.creative story --input examples/evolving-story.json --output output/story
+# With MODEL_API_KEY configured:
+python -m cineverse.creative story --input examples/evolving-story.json --output output/live-story --muse --allow-network
+```
+
+![Visual refinement](docs/graphics/visual-refinement.svg)
+
+### Media refinement and multimodal feedback
+
+Muse Image produces a baseline frame per shot. Fixed pixel metrics detect exposure, clipping, contrast and horizontal edge signal. Optionally, Muse Spark receives the actual PNG and previous selected frame, scoring composition, lighting, alignment and visible continuity. One repair candidate per failing shot is evaluated against the original brief, and only selected if the measured quality improves without regressing enabled checks. The fixed repair instruction uses rubric keys only, not arbitrary model-generated instructions. Selected frames become an MP4 through the existing FFmpeg pipeline. Native neural motion synthesis is not included.
+
+```bash
+# Review the generated manifest first; the next command makes paid calls.
+python -m cineverse.creative media --manifest output/live-story/manifest.json --output output/refined-film --muse --vision-review --allow-network
+```
+
+Network call limits: 2 story revisions; for media at most 12 image calls plus 12 optional visual critiques. No background loops, automatic retries or publication. The CLI works locally; it does not expose a new HTTP endpoint.
+
+![Creative review](docs/graphics/creative-review.svg)
+
+### Human preference and creative evidence
+
+A human can rate a specific story version on story quality, visual quality, continuity and originality. Ratings and notes are stored in a separate local evidence bundle with a report hash. They do not automatically alter the model, evaluator or strategy. The graph records version and scene relationships, not learned embeddings. The story critic is a structural proxy; image ratings are subjective and require creator verification.
+
+Read the detailed [Creative Evolution system design and runbook](docs/CREATIVE_EVOLUTION.md) for the fixed contracts, budgets, data model, review workflow, security and test plan. Live Meta integration still requires authorized credentials. The CI run and real media acceptance must be verified before production claims.
+
 ## v0.2 — Native Muse and cinematic studio
 
 ![Native Muse architecture](docs/graphics/native-muse.svg)
