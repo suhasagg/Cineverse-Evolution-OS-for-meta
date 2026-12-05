@@ -10,6 +10,54 @@ CineVerse Evolution OS extends the five entertainment domains of [CineVerse for 
 
 
 
+
+## v0.4 — Audience-informed cinematic universe
+
+![Audience evidence](docs/graphics/audience-evidence.svg)
+
+A private SQLite registry now accumulates explicit consented ratings for multiple films, computes fixed descriptive audience preference summaries, and supports operator-triggered sequel drafting from a persistent fictional canon. It is not an autonomous AI self-improvement system. No model, source code, evaluator or security policy is modified.
+
+| Feature | Actual scope |
+| --- | --- |
+| Audience feedback | Deduplicated consented ratings; withdrawal and recalculation |
+| Audience-informed content | Optional application of explicit pacing preference to a private episode draft |
+| Cross-film evidence | Equal-film weighting, per-film rating summaries, minimum evidence thresholds |
+| Universe expansion | One template-generated sequel per author seed, based on last approved event |
+| Canon and lineage | Immutable canon, parent-linked drafts, stale-parent prevention |
+| Release control | Explicit hash-bound local review; no automatic publishing |
+| Continuous improvement of AI capabilities | Not implemented or demonstrated |
+| Autonomous recursive AI self-improvement | Not implemented |
+
+![Cross-film evidence](docs/graphics/cross-film.svg)
+
+The fixed preference report uses at least three ratings per film and two eligible films, with an additional ten-percentage-point margin between the leading and second pacing preference. Ratings are descriptive, not a measure of causal improvement. The author chooses whether to apply the preference to the next draft. No behavioral targeting or model training.
+
+![Universe lineage](docs/graphics/universe-lineage.svg)
+
+### Universe episode lifecycle
+
+```mermaid
+flowchart LR
+  C[Immutable canon] --> D[Private episode draft]
+  P[Last approved outcome] --> D
+  S[Author plot seed] --> D
+  A[Optional explicit audience preference] --> D
+  D --> R{Creator review}
+  R -->|Approve current parent and hash| T[Approved timeline]
+  R -->|Reject| X[Retain rejected draft]
+  T --> M[Editable cinematic manifest]
+```
+
+```bash
+python -m cineverse.universe --db universe.db create --input examples/universe-canon.json
+python -m cineverse.universe --db universe.db insights --universe UNIVERSE_ID
+python -m cineverse.universe --db universe.db draft --universe UNIVERSE_ID --input examples/episode-seed.json --use-audience-preferences
+```
+
+Each new episode is private and requires an author-defined goal, obstacle and outcome. A fixed template references the last approved event and canon facts. An explicit reviewer operation promotes it to the approved timeline, after which a manifest can be exported for the existing rendering pipeline. The CLI is a trusted-operator local workspace, not a multi-tenant public service. Historical evidence snapshots contain aggregates, not audience identifiers; retention requires operator procedures.
+
+See [Cinematic universe architecture, data model, preference calculation, API and runbook](docs/UNIVERSE.md) for the full lifecycle, limitations and validation plan.
+
 ## v0.3 — Self-evolving stories and creative media drafts
 
 ![Creative content evolution](docs/graphics/creative-evolution.svg)

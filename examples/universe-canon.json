@@ -1,0 +1,11 @@
+{
+  "title": "The Lunar Garden Universe",
+  "world": "Lunar Garden",
+  "protagonist": "Mira",
+  "facts": [
+    "Mira wears an amber coat",
+    "The blue lantern is powered by moonlight"
+  ],
+  "starting_event": "the seed vault was restored",
+  "rights_confirmed": true
+}
